@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-ipadapter-flux-offline"
+description = "Offline-ready, memory-guarded repackaging of ComfyUI-IPAdapter-Flux with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.1"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-ipadapter-flux-offline"
+Upstream = "https://github.com/Shakker-Labs/ComfyUI-IPAdapter-Flux"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI-IPAdapter-Flux (Offline)"
+Icon = ""
