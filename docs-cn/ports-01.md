@@ -1,4 +1,4 @@
-# ComfyUI-IPAdapter-Flux · 接线图册
+# IPAdapter Flux · 接线图册
 
 [返回节点索引](../README.md#catalog)
 
@@ -15,15 +15,7 @@
 
 工作流标识 `ApplyIPAdapterFlux`　·　菜单 `InstantXNodes`
 
-```mermaid
-flowchart LR
-    N["Apply IPAdapter Flux Model"]
-    A["model · MODEL<br/>ipadapter_flux · IP_ADAPTER_FLUX_INSTANTX<br/>image · IMAGE<br/>weight · FLOAT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Apply IPAdapter Flux Model · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -41,15 +33,7 @@ flowchart LR
 
 工作流标识 `ApplyIPAdapterFluxAdvanced`　·　菜单 `InstantXNodes`
 
-```mermaid
-flowchart LR
-    N["Apply IPAdapter Flux Model (Advanced)"]
-    A["model · MODEL<br/>ipadapter_flux · IP_ADAPTER_FLUX_INSTANTX<br/>image · IMAGE<br/>weight_start · FLOAT<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Apply IPAdapter Flux Model (Advanced) · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -69,15 +53,7 @@ flowchart LR
 
 工作流标识 `IPAdapterFluxLoader`　·　菜单 `InstantXNodes`
 
-```mermaid
-flowchart LR
-    N["Load IPAdapter Flux Model"]
-    A["ipadapter · COMBO<br/>clip_vision · COMBO<br/>provider · COMBO"] -->|必填| N
-    N -->|输出| Z["ipadapterFlux · IP_ADAPTER_FLUX_INSTANTX"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load IPAdapter Flux Model · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -92,15 +68,7 @@ flowchart LR
 
 工作流标识 `IPAdapterFluxLoaderAdvanced`　·　菜单 `InstantXNodes`
 
-```mermaid
-flowchart LR
-    N["Load IPAdapter Flux Model (Advanced)"]
-    A["ipadapter · COMBO<br/>clip_vision · COMBO<br/>provider · COMBO"] -->|必填| N
-    N -->|输出| Z["ipadapterFlux · IP_ADAPTER_FLUX_INSTANTX"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load IPAdapter Flux Model (Advanced) · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
