@@ -1,47 +1,67 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="IPAdapter Flux · 用参考图控制生成画面的视觉风格"></h1>
+# IPAdapter Flux
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-把参考图的视觉特征接入 FLUX 模型。分别加载和应用 IP-Adapter，便于保留采样设置，单独比较参考图或引导权重的变化。
+## 简介
 
-## 使用示例
+把参考图的视觉特征接入 FLUX 模型。
 
-![加载视觉适配器 → 接入参考图像 → 为模型设置参考权重 → 采样比较画面风格](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 可单独选择 IP-Adapter 权重、视觉编码器和执行后端
+- 用 `weight` 调整参考图对生成结果的影响
+- 用 `start_percent` 和 `end_percent` 限定生效区间
+
+<details>
+<summary>常用参数的可选值</summary>
+
+- [Load IPAdapter Flux Model](docs-cn/ports-01.md#node-3) · `provider`  
+  `cuda` · `cpu` · `mps`
+
+</details>
+
+<a name="catalog"></a>
+
+[查看全部 4 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>比较参考图的引导权重</summary>
+
+相关节点　[Load IPAdapter Flux Model](docs-cn/ports-01.md#node-3) · [Apply IPAdapter Flux Model](docs-cn/ports-01.md#node-1)
+
+![比较参考图的引导权重](docs-cn/art/workflow.svg)
+
+![Load IPAdapter Flux Model 接线图](docs-cn/art/node-003.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+在画布上添加 [Load IPAdapter Flux Model](docs-cn/ports-01.md#node-3)。
+
+把参考图的视觉特征传给生成模型，用权重调整参考图的影响。保留同一组提示词和采样参数，分别比较不同权重下的构图与风格。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.7**　·　**4** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-ipadapter-flux-offline@1.0.7 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Apply IPAdapter Flux Model**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `Apply IPAdapter Flux Model`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Apply IPAdapter Flux Model](docs-cn/ports-01.md#node-1) | `ApplyIPAdapterFlux` | 6 / 0 | `MODEL` |
-| [Apply IPAdapter Flux Model (Advanced)](docs-cn/ports-01.md#node-2) | `ApplyIPAdapterFluxAdvanced` | 8 / 0 | `MODEL` |
-| [Load IPAdapter Flux Model](docs-cn/ports-01.md#node-3) | `IPAdapterFluxLoader` | 3 / 0 | `IP_ADAPTER_FLUX_INSTANTX` |
-| [Load IPAdapter Flux Model (Advanced)](docs-cn/ports-01.md#node-4) | `IPAdapterFluxLoaderAdvanced` | 3 / 0 | `IP_ADAPTER_FLUX_INSTANTX` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
